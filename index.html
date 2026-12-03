@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ApplyTrack | Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2 class="logo">ApplyTrack</h2>
+
+            <nav>
+                <a href="#" class="active" id="dashboardLink">
+                    Dashboard
+                </a>
+
+                <a href="#" id="applicationsLink">
+                    My Applications
+                </a>
+
+                <a href="#" id="settingsLink">
+                    Settings
+                </a>
+
+                <a href="#" id="aboutLink">
+                    About
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <h3>Dream Big!</h3>
+                <p>Apply More. Achieve More.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- DASHBOARD VIEW -->
+            <div id="dashboardView" class="page-view">
+
+                <header class="header">
+
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p>Track your internship applications in one place.</p>
+                    </div>
+
+                    <button id="addApplicationBtn">
+                        + Add Application
+                    </button>
+
+                </header>
+
+
+                <!-- Statistics -->
+                <section class="stats-container">
+
+                    <div class="stat-card">
+                        <h3>Total Applications</h3>
+                        <h2 id="totalCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Selected</h3>
+                        <h2 id="selectedCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>In Progress</h3>
+                        <h2 id="progressCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Rejected</h3>
+                        <h2 id="rejectedCount">0</h2>
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- MY APPLICATIONS VIEW -->
+            <div id="applicationsView" class="page-view hidden">
+
+                <section class="applications-section">
+
+                    <div class="section-heading">
+                        <h2>My Applications</h2>
+                        <p>Manage and track your job applications.</p>
+                    </div>
+
+
+                    <!-- Search Applications -->
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by company or position..."
+                    >
+
+
+                    <!-- Status Filter -->
+                    <select id="statusFilter">
+
+                        <option value="All">All Statuses</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+
+                    </select>
+
+
+                    <!-- Sort Applications -->
+                    <select id="sortByDate">
+
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+
+                    </select>
+
+
+                    <!-- Applications Table -->
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Position</th>
+                                    <th>Applied On</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="applicationList">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <p id="emptyMessage">
+                        No applications yet. Start by adding one!
+                    </p>
+
+                </section>
+
+            </div>
+
+
+        <!-- SETTINGS VIEW -->
+        <div id="settingsView" class="page-view hidden">
+
+          <div class="section-heading">
+             <h2>Settings</h2>
+             <p>Manage your ApplyTrack preferences.</p>
+        </div>
+
+        <div class="stat-card">
+        <h3>Application Preferences</h3>
+        <p>Customize how you manage your applications.</p>
+        </div>
+
+    <div class="stat-card">
+
+    <h3>Data Management</h3>
+
+    <p>Your applications are saved in your browser.</p>
+
+    <button id="exportDataBtn">
+        Export Applications
+    </button>
+
+    <button id="clearDataBtn">
+        Clear All Applications
+    </button>
+
+    <button id="importDataBtn">
+    Import Applications
+    </button>
+
+    <input
+    type="file"
+    id="importFile"
+    accept=".json"
+    style="display: none;"
+    >
+
+    </div>
+</div>
+    
+<!-- ABOUT VIEW -->
+<div id="aboutView" class="page-view hidden">
+
+    <div class="section-heading">
+        <h2>About ApplyTrack</h2>
+        <p>Learn more about this application.</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>What is ApplyTrack?</h3>
+
+        <p>
+            ApplyTrack is a simple application tracking
+            dashboard designed to help students and job
+            seekers manage their internship and job
+            applications in one place.
+        </p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Features</h3>
+
+        <p>• Add and manage applications</p>
+        <p>• Track application status</p>
+        <p>• Search and filter applications</p>
+        <p>• Edit and delete applications</p>
+        <p>• View application statistics</p>
+        <p>• Save data using localStorage</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Technologies Used</h3>
+
+        <p>HTML</p>
+        <p>CSS</p>
+        <p>JavaScript</p>
+        <p>Browser localStorage</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Project Purpose</h3>
+
+        <p>
+            This project was created to make the process
+            of tracking internship and job applications
+            easier, organized and more efficient.
+        </p>
+    </div>
+
+</div>
+
+
+
+        </main>
+
+
+        <!-- ADD APPLICATION MODAL -->
+        <div id="applicationModal" class="modal hidden">
+
+            <div class="modal-content">
+
+                <h2>Add Application</h2>
+
+                <form id="applicationForm">
+
+                    <input
+                        type="text"
+                        id="company"
+                        placeholder="Company Name"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="position"
+                        placeholder="Position Name"
+                        required
+                    >
+
+                    <input
+                        type="date"
+                        id="appliedDate"
+                        required
+                    >
+                    <textarea
+                       id="applicationNotes"
+                       placeholder="Add notes about this application..."
+                       rows="4"
+                    ></textarea>
+
+                    <select id="status" required>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+                    <button type="submit">
+                        Save Application
+                    </button>
+
+                    <button type="button" id="closeModalBtn">
+                        Cancel
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- APPLICATION DETAILS MODAL -->
+        <div id="detailsModal" class="modal hidden">
+
+            <div class="modal-content">
+
+                <h2>Application Details</h2>
+
+                <p>
+                    Company:
+                    <span id="detailCompany"></span>
+                </p>
+
+                <p>
+                    Position:
+                    <span id="detailPosition"></span>
+                </p>
+
+                <p>
+                    Applied Date:
+                    <span id="detailDate"></span>
+                </p>
+
+                <p>
+                    Status:
+                    <span id="detailStatus"></span>
+                </p>
+
+                <p>
+                    Notes:
+                    <span id="detailNotes"></span>
+                </p>
+
+                <button id="closeDetailsBtn">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+
